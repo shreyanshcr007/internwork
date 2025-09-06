@@ -1,0 +1,11 @@
+{
+  "id": "REQ-20250904-3CB7371C",
+  "project_title": "boot file",
+  "sre_task": "vrl-script",
+  "system_type": "windows",
+  "change_type": "core-logic",
+  "prompt_input": "dsds",
+  "status": "processing",
+  "created_at": "2025-09-04T17:58:33.990397",
+  "cursor_status": "awaiting_answers"
+}

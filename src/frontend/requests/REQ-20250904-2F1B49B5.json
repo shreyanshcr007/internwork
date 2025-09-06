@@ -1,0 +1,11 @@
+{
+  "id": "REQ-20250904-2F1B49B5",
+  "project_title": "boot file",
+  "sre_task": "vrl-script",
+  "system_type": "linux",
+  "change_type": "core-logic",
+  "prompt_input": "send request to api",
+  "status": "processing",
+  "created_at": "2025-09-04T19:46:42.869351",
+  "cursor_status": "awaiting_answers"
+}

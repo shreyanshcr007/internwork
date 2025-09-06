@@ -1,0 +1,11 @@
+{
+  "id": "REQ-20250905-24770C1E",
+  "project_title": "vrl test scripts 07",
+  "sre_task": "vrl-script",
+  "system_type": "windows",
+  "change_type": "core-logic",
+  "prompt_input": "dssd",
+  "status": "processing",
+  "created_at": "2025-09-05T09:52:46.169118",
+  "cursor_status": "awaiting_answers"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "REQ-20250904-D6E0FE24",
+  "project_title": "boot file",
+  "sre_task": "vrl-script",
+  "system_type": "windows",
+  "change_type": "core-logic",
+  "prompt_input": "upload boot files for test",
+  "status": "processing",
+  "created_at": "2025-09-04T17:41:25.664880",
+  "cursor_status": "awaiting_answers"
+}

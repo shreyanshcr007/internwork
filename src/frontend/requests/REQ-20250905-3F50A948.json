@@ -1,0 +1,11 @@
+{
+  "id": "REQ-20250905-3F50A948",
+  "project_title": "boot tests 2",
+  "sre_task": "vrl-script",
+  "system_type": "linux",
+  "change_type": "test-scripts",
+  "prompt_input": "code create for the files",
+  "status": "processing",
+  "created_at": "2025-09-05T09:47:07.972722",
+  "cursor_status": "awaiting_answers"
+}

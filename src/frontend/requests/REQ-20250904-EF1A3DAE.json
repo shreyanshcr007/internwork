@@ -1,0 +1,14 @@
+{
+  "id": "REQ-20250904-EF1A3DAE",
+  "project_title": "boot file",
+  "sre_task": "vrl-script",
+  "system_type": "windows",
+  "change_type": "core-logic",
+  "prompt_input": "generate code for vrl obejcts",
+  "status": "cursor_processing",
+  "created_at": "2025-09-04T15:08:28.935871",
+  "context_prompt": "\n# SRE AI Nexus Request Context\n\n## Project Information\n- **Project Title**: boot file\n- **SRE Task**: vrl-script\n- **System Type**: windows\n- **Change Type**: core-logic\n\n## User Requirements\ngenerate code for vrl obejcts\n\n## Technical Specifications\n- Target System: windows-based infrastructure\n- Implementation Type: core-logic\n- SRE Best Practices: Observability, reliability, maintainability\n- Production-ready code with proper error handling and logging\n\n## Cursor Rules & Context\n- Follow SRE principles and best practices\n- Implement comprehensive error handling\n- Include proper logging and monitoring\n- Ensure code is production-ready\n- Add appropriate documentation\n- Consider scalability and performance\n",
+  "perforce_workspace": "nexus-req-20250904-ef1a3dae",
+  "docker_container_id": "mock-container-REQ-20250904-EF1A3DAE",
+  "cursor_status": "awaiting_answers"
+}

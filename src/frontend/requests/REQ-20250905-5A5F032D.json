@@ -1,0 +1,11 @@
+{
+  "id": "REQ-20250905-5A5F032D",
+  "project_title": "log tests",
+  "sre_task": "vrl-script",
+  "system_type": "windows",
+  "change_type": "core-logic",
+  "prompt_input": "support core logic",
+  "status": "processing",
+  "created_at": "2025-09-05T09:50:05.355498",
+  "cursor_status": "awaiting_answers"
+}

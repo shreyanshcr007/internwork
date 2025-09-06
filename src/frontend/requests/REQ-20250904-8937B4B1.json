@@ -1,0 +1,14 @@
+{
+  "id": "REQ-20250904-8937B4B1",
+  "project_title": "boot file",
+  "sre_task": "vrl-script",
+  "system_type": "linux",
+  "change_type": "test-scripts",
+  "prompt_input": "test",
+  "status": "cursor_processing",
+  "created_at": "2025-09-04T15:06:13.319825",
+  "context_prompt": "\n# SRE AI Nexus Request Context\n\n## Project Information\n- **Project Title**: boot file\n- **SRE Task**: vrl-script\n- **System Type**: linux\n- **Change Type**: test-scripts\n\n## User Requirements\ntest\n\n## Technical Specifications\n- Target System: linux-based infrastructure\n- Implementation Type: test-scripts\n- SRE Best Practices: Observability, reliability, maintainability\n- Production-ready code with proper error handling and logging\n\n## Cursor Rules & Context\n- Follow SRE principles and best practices\n- Implement comprehensive error handling\n- Include proper logging and monitoring\n- Ensure code is production-ready\n- Add appropriate documentation\n- Consider scalability and performance\n",
+  "perforce_workspace": "nexus-req-20250904-8937b4b1",
+  "docker_container_id": "mock-container-REQ-20250904-8937B4B1",
+  "cursor_status": "awaiting_answers"
+}

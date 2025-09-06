@@ -1,0 +1,11 @@
+{
+  "id": "REQ-20250904-DB69C7C6",
+  "project_title": "boot file",
+  "sre_task": "vrl-script",
+  "system_type": "windows",
+  "change_type": "core-logic",
+  "prompt_input": "mkdir",
+  "status": "processing",
+  "created_at": "2025-09-04T18:03:11.183246",
+  "cursor_status": "awaiting_answers"
+}

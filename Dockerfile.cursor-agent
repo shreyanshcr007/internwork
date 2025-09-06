@@ -1,0 +1,80 @@
+FROM debian:latest
+
+# Set environment variables to avoid interactive prompts
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Install dependencies and tools
+RUN apt-get update && apt-get install -y \
+    wget \
+    curl \
+    python3 \
+    python3-pip \
+    git \
+    gnupg \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install P4 CLI
+# Download the Perforce public key and add it to the apt keyring
+RUN wget -qO- https://package.perforce.com/perforce.pubkey | gpg --dearmor > /usr/share/keyrings/perforce.gpg
+
+# Add the Perforce repository to your sources
+RUN echo "deb [signed-by=/usr/share/keyrings/perforce.gpg] http://package.perforce.com/apt/ubuntu focal release" | tee /etc/apt/sources.list.d/perforce.list
+
+# Update and install the p4 client
+RUN apt-get update && apt-get install -y helix-cli
+
+# Install Cursor CLI using the official curl script
+RUN curl https://cursor.com/install -fsS | bash
+
+# Add Cursor CLI's location to the PATH
+ENV PATH="/root/.local/bin:${PATH}"
+
+# Set the working directory
+WORKDIR /app
+
+# Create a startup script for P4 and Cursor integration
+RUN echo '#!/bin/bash\n\
+echo "=== P4-Cursor Integration Container ==="\n\
+echo "P4 Server: $P4PORT"\n\
+echo "P4 User: $P4USER"\n\
+echo "P4 Client: $P4CLIENT"\n\
+echo "Cursor API Key: ${CURSOR_API_KEY}..."\n\
+echo ""\n\
+echo "P4-Cursor Integration Features:"\n\
+echo "  - P4 version control with Cursor AI assistance"\n\
+echo "  - SRE automation with P4 workflows"\n\
+echo "  - Code generation with P4 context"\n\
+echo ""\n\
+echo "Available commands:"\n\
+echo "  p4 <command>     - Perforce commands"\n\
+echo "  cursor <command> - Cursor CLI commands"\n\
+echo "  p4-cursor-help   - Show P4-Cursor integration help"\n\
+echo "  /bin/bash        - Interactive shell"\n\
+echo ""\n\
+exec "$@"' > /usr/local/bin/entrypoint.sh && \
+    chmod +x /usr/local/bin/entrypoint.sh
+
+# Create P4-Cursor integration help script
+RUN echo '#!/bin/bash\n\
+echo "=== P4-Cursor Integration Help ==="\n\
+echo ""\n\
+echo "P4 Commands:"\n\
+echo "  p4 login                    - Login to P4 server"\n\
+echo "  p4 client -o $P4CLIENT | p4 client -i  - Set up client workspace"\n\
+echo "  p4 add <file>               - Add file to P4"\n\
+echo "  p4 submit -d "message"      - Submit changes to P4"\n\
+echo ""\n\
+echo "Cursor Integration:"\n\
+echo "  cursor-agent chat "prompt"  - Use Cursor AI with P4 context"\n\
+echo ""\n\
+echo "Example Workflow:"\n\
+echo "  1. p4 login"\n\
+echo "  2. p4 client -o $P4CLIENT | p4 client -i"\n\
+echo "  3. cursor-agent chat "create a VRL script for monitoring""\n\
+echo "  4. p4 add <generated-file>"\n\
+echo "  5. p4 submit -d "Add VRL monitoring script""\n\
+' > /usr/local/bin/p4-cursor-help && \
+    chmod +x /usr/local/bin/p4-cursor-help
+
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
+CMD ["/bin/bash"]

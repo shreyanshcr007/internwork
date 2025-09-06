@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Request ID Test</title>
+</head>
+<body>
+    <h1>Request ID Test Page</h1>
+    <button onclick="testRequestIdFlow()">Test Request ID Flow</button>
+    <div id="result"></div>
+    
+    <script>
+        function testRequestIdFlow() {
+            console.log('🧪 Testing Request ID Flow...');
+            
+            // Simulate setting a request ID
+            window.currentRequestId = 'REQ-20250905-TEST123';
+            console.log('🧪 Set request ID:', window.currentRequestId);
+            
+            // Test if we can access it
+            const result = document.getElementById('result');
+            result.innerHTML = `
+                <p>Request ID: ${window.currentRequestId}</p>
+                <p>Test completed successfully!</p>
+            `;
+            
+            console.log('🧪 Test completed');
+        }
+    </script>
+</body>
+</html>

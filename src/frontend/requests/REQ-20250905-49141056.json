@@ -1,0 +1,11 @@
+{
+  "id": "REQ-20250905-49141056",
+  "project_title": "boot tests 1",
+  "sre_task": "vrl-script",
+  "system_type": "linux",
+  "change_type": "core-logic",
+  "prompt_input": "test the code",
+  "status": "processing",
+  "created_at": "2025-09-05T09:44:30.487919",
+  "cursor_status": "awaiting_answers"
+}

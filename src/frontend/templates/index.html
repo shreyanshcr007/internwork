@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRE AI Nexus</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>SRE AI Nexus</h2>
+            </div>
+            <nav class="menu">
+                <ul>
+                    <li><a href="#" class="active" onclick="showPage('page1')">Request Nexus</a></li>
+                    <li><a href="#" onclick="showPage('page2')">P4 Review</a></li>
+                </ul>
+            </nav>
+        </aside>
+        
+        <main class="content">
+            <!-- Page 1: Code Creation -->
+            <div id="page1" class="page active">
+                <header>
+                    <h1> Create Nexus Request</h1>
+                </header>
+                
+                <form id="projectForm" class="project-form">
+                    <!-- Project Title -->
+                    <div class="form-group">
+                        <label for="project-title">Project Title:</label>
+                        <input type="text" id="project-title" name="project-title" placeholder="Enter project title..." required>
+                    </div>
+                    
+                    <!-- Main Option Selection -->
+                    <div class="form-group">
+                        <label>What would you like to do?</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="main-option" value="p4-review" onchange="toggleFormSections()">
+                                <span class="radio-custom"></span>
+                                Start P4 Review directly
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="main-option" value="cursor-code" onchange="toggleFormSections()">
+                                <span class="radio-custom"></span>
+                                Cursor Code Creation
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Cursor Code Creation Section (initially hidden) -->
+                    <div id="cursor-code-section" class="form-section hidden">
+                        <!-- SRE Task Dropdown -->
+                        <div class="form-group">
+                            <label for="sre-task">Select SRE Task:</label>
+                            <select id="sre-task" name="sre-task">
+                                <option value="">Choose an SRE task...</option>
+                                <option value="vrl-script">VRL Script</option>
+                                <option value="tcl-changes">TCL Changes</option>
+                                <option value="zabbix">Zabbix</option>
+                                <option value="chef">Chef</option>
+                                <option value="ansible">Ansible</option>
+                            </select>
+                        </div>
+                        
+                        <!-- System Type Radio -->
+                        <div class="form-group">
+                            <label>System Type:</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="system-type" value="windows">
+                                    <span class="radio-custom"></span>
+                                    Windows
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="system-type" value="linux">
+                                    <span class="radio-custom"></span>
+                                    Linux
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Change Type Radio -->
+                        <div class="form-group">
+                            <label>Type of Changes:</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="change-type" value="core-logic">
+                                    <span class="radio-custom"></span>
+                                    Core Logic
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="change-type" value="test-scripts">
+                                    <span class="radio-custom"></span>
+                                    Test Scripts
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Prompt Input -->
+                        <div class="form-group">
+                            <label for="prompt-input">Enter Prompt for Code Creation from Nexus:</label>
+                            <textarea id="prompt-input" name="prompt-input" rows="4" placeholder="Describe what you want the AI to create..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <!-- Submit Button -->
+                    <div class="form-group">
+                        <button type="submit" class="submit-btn">Submit</button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Page 2: P4 Review -->
+            <div id="page2" class="page">
+                <header>
+                    <h1>SRE AI Nexus - P4 Review</h1>
+                </header>
+                
+                <div class="p4-review-content">
+                    <!-- Request ID Section -->
+                    <div class="request-info">
+                        <div class="request-id">
+                            <label>Request ID:</label>
+                            <span id="request-id-display">Loading...</span>
+                            <button class="copy-btn" onclick="copyRequestId()">Copy</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Context Rich Prompt Section -->
+                    <div class="context-prompt-section">
+                        <h3>Context-Rich Prompt from Cursor</h3>
+                        <div class="prompt-display" id="context-prompt-display">
+                            <p>This is a sample context-rich prompt that would be generated by Cursor based on your project requirements. It includes technical details, system specifications, and implementation guidelines.</p>
+                            <p><strong>Project:</strong> VRL Script for Network Monitoring</p>
+                            <p><strong>System:</strong> Linux-based infrastructure</p>
+                            <p><strong>Requirements:</strong> Create a VRL script that monitors network connectivity and logs any connection failures with detailed error information.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Interactive Interface -->
+                    <div class="interactive-interface">
+                        <h3>Interactive Cursor Interface</h3>
+                        
+                        <!-- Chat Messages -->
+                        <div class="chat-container" id="chat-container">
+                            <div class="message cursor-message" id="initial-message">
+                                <div class="message-header">
+                                    <span class="sender">Cursor AI</span>
+                                    <span class="timestamp">Just now</span>
+                                </div>
+                                <div class="message-content">
+                                    Hello! I'm ready to help you with your project. Once you submit a request, I'll analyze your requirements and provide personalized assistance. I can help with:
+                                    <ul>
+                                        <li>Code generation and implementation</li>
+                                        <li>Architecture and design explanations</li>
+                                        <li>Performance optimization</li>
+                                        <li>Testing and quality assurance</li>
+                                        <li>Monitoring and logging setup</li>
+                                    </ul>
+                                    Submit a request to get started!
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- User Input -->
+                        <div class="user-input-section">
+                            <div class="input-group">
+                                <textarea id="user-message" placeholder="Type your message to Cursor..." rows="3"></textarea>
+                                <button class="send-btn" onclick="sendMessage()">Send</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Quick Actions -->
+                        <div class="quick-actions">
+                            <h4>Quick Actions</h4>
+                            <div class="action-buttons">
+                                <button class="action-btn" onclick="quickAction('generate')">Generate Code</button>
+                                <button class="action-btn" onclick="quickAction('explain')">Explain Logic</button>
+                                <button class="action-btn" onclick="quickAction('optimize')">Optimize</button>
+                                <button class="action-btn" onclick="quickAction('test')">Create Tests</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="/static/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "id": "REQ-20250907-947E7DC9",
+  "project_title": "vrl testing ideas",
+  "sre_task": "vrl-script",
+  "system_type": "windows",
+  "change_type": "test-scripts",
+  "prompt_input": "dsa",
+  "status": "processing",
+  "created_at": "2025-09-07T00:46:16.061653",
+  "cursor_status": "awaiting_answers"
+}

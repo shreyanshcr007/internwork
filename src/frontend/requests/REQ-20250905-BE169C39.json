@@ -1,0 +1,11 @@
+{
+  "id": "REQ-20250905-BE169C39",
+  "project_title": "boot file",
+  "sre_task": "vrl-script",
+  "system_type": "windows",
+  "change_type": "core-logic",
+  "prompt_input": "code creation for vrl task",
+  "status": "processing",
+  "created_at": "2025-09-05T09:32:56.668636",
+  "cursor_status": "awaiting_answers"
+}
